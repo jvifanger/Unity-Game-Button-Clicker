@@ -9,6 +9,7 @@ public class UpgradeScript : MonoBehaviour
     public GameObject botãoUpgrade4;
     public GameObject botãoUpgrade5;
     public GameObject botãoUpgrade6;
+    public GameObject botãoUpgrade7;
 
     //Variavel privada para identificar qual dos upgrades foram comprados
     private bool upgrade1Bought = false;
@@ -17,6 +18,7 @@ public class UpgradeScript : MonoBehaviour
     private bool upgrade4Bought = false;
     private bool upgrade5Bought = false;
     private bool upgrade6Bought = false;
+    private bool upgrade7Bought = false;
 
     public ClickerScript clickerScript;
 
@@ -88,6 +90,17 @@ public class UpgradeScript : MonoBehaviour
         }
     }
 
+    public void Upgrade7()
+    {
+        if (clickerScript.pontos >= 600 && upgrade7Bought == false)
+        {
+            upgrade7Bought = true;
+            clickerScript.pontos = clickerScript.pontos - 600;
+            clickerScript.upgrade7 = true;
+            clickerScript.textoPontos.text = "Pontos: " + clickerScript.pontos;
+        }
+    }
+
     void Update()
     {
         //Comando para verificar se o player tem os pontos necessarios para comprar upgrade e aparecer na tela o botão, se comprado mesmo com os pontos necessario não vai aparecer mais
@@ -109,7 +122,7 @@ public class UpgradeScript : MonoBehaviour
             botãoUpgrade2.SetActive(false);
         }
 
-        if (clickerScript.pontos >= 1000 && upgrade3Bought == false)
+        if (clickerScript.pontos >= 1000 && upgrade3Bought == false && upgrade7Bought == true)
         {
             botãoUpgrade3.SetActive(true);
         }
@@ -135,13 +148,22 @@ public class UpgradeScript : MonoBehaviour
         {
             botãoUpgrade5.SetActive(false);
         }
-        
-        if (clickerScript.pontos >= 1000 && upgrade6Bought == false && upgrade2Bought == true){
+
+        if (clickerScript.pontos >= 1000 && upgrade6Bought == false && upgrade2Bought == true)
+        {
             botãoUpgrade6.SetActive(true);
         }
         else
         {
             botãoUpgrade6.SetActive(false);
+        }
+        
+        if (clickerScript.pontos >= 600 && upgrade7Bought == false){
+            botãoUpgrade7.SetActive(true);
+        }
+        else
+        {
+            botãoUpgrade7.SetActive(false);
         }
     }
 }
