@@ -1,7 +1,32 @@
+using System.Collections.Generic;
 using UnityEngine;
+
+public enum Upgrades
+    {
+        clickerUpgrade1,
+        clickerUpgrade2,
+        autoClicker1,
+        autoClicker2,
+        criticalClick,
+        goldButton,
+        speedBoost
+    }
+
+[System.Serializable]
+public class Upgrade
+{
+    public Upgrades upgrade;
+    public int custo;
+    }
+    
 
 public class UpgradeScript : MonoBehaviour
 {
+
+    private HashSet<Upgrades> upgradesComprados = new HashSet<Upgrades>();
+    public IReadOnlyCollection<Upgrades> upgradesCompradosReadOnly => upgradesComprados;
+    public List<Upgrade> upgradesDisponiveis;
+
     //Codigo para registrar os botões no script
     public GameObject botãoUpgrade1;
     public GameObject botãoUpgrade2;
@@ -11,100 +36,55 @@ public class UpgradeScript : MonoBehaviour
     public GameObject botãoUpgrade6;
     public GameObject botãoUpgrade7;
 
-    //Variavel privada para identificar qual dos upgrades foram comprados
-    private bool upgrade1Bought = false;
-    private bool upgrade2Bought = false;
-    private bool upgrade3Bought = false;
-    private bool upgrade4Bought = false;
-    private bool upgrade5Bought = false;
-    private bool upgrade6Bought = false;
-    private bool upgrade7Bought = false;
-
     public ClickerScript clickerScript;
 
 
     //Função de compra da cada upgrade
-    public void Upgrade1()
+    public void BuyUpgrade(Upgrades upgrade)
     {
-        if (clickerScript.pontos >= 50 && upgrade1Bought == false)
+        Upgrade teste = upgradesDisponiveis.Find(u => u.upgrade == upgrade);
+        if (clickerScript.pontos >= teste.custo && !upgradesComprados.Contains(upgrade))
         {
-            upgrade1Bought = true;
-            clickerScript.pontos = clickerScript.pontos - 50;
-            clickerScript.upgrade1 = true;
+            clickerScript.pontos -= teste.custo;
             clickerScript.textoPontos.text = "Pontos: " + clickerScript.pontos;
+            upgradesComprados.Add(upgrade);
         }
     }
 
-    public void Upgrade2()
+    public void buyClickerUpgrade1()
     {
-        if (clickerScript.pontos >= 100 && upgrade2Bought == false)
-        {
-            upgrade2Bought = true;
-            clickerScript.pontos = clickerScript.pontos - 100;
-            clickerScript.ativarAutoClick();
-            clickerScript.textoPontos.text = "Pontos: " + clickerScript.pontos;
-        }
+        BuyUpgrade(Upgrades.clickerUpgrade1);
     }
-
-    public void Upgrade3()
+    public void buyClickerUpgrade2()
     {
-        if (clickerScript.pontos >= 1000 && upgrade3Bought == false)
-        {
-            upgrade3Bought = true;
-            clickerScript.pontos = clickerScript.pontos - 1000;
-            clickerScript.upgrade3 = true;
-            clickerScript.textoPontos.text = "Pontos: " + clickerScript.pontos;
-        }
+        BuyUpgrade(Upgrades.clickerUpgrade2);
     }
-
-    public void Upgrade4()
+    public void buyAutoClicker1()
     {
-        if (clickerScript.pontos >= 300 && upgrade4Bought == false)
-        {
-            upgrade4Bought = true;
-            clickerScript.pontos = clickerScript.pontos - 300;
-            clickerScript.upgrade4 = true;
-            clickerScript.textoPontos.text = "Pontos: " + clickerScript.pontos;
-        }
+        BuyUpgrade(Upgrades.autoClicker1);
+        clickerScript.ativarAutoClick();
     }
-
-    public void Upgrade5()
+    public void buyAutoCLicker2()
     {
-        if (clickerScript.pontos >= 500 && upgrade5Bought == false)
-        {
-            upgrade5Bought = true;
-            clickerScript.pontos = clickerScript.pontos - 500;
-            clickerScript.upgrade5 = true;
-            clickerScript.textoPontos.text = "Pontos: " + clickerScript.pontos;
-        }
+        BuyUpgrade(Upgrades.autoClicker2);
     }
-
-    public void Upgrade6()
+    public void buyCriticalClicker()
     {
-        if (clickerScript.pontos >= 1000 && upgrade6Bought == false)
-        {
-            upgrade6Bought = true;
-            clickerScript.pontos = clickerScript.pontos - 1000;
-            clickerScript.upgrade6 = true;
-            clickerScript.textoPontos.text = "Pontos: " + clickerScript.pontos;
-        }
+        BuyUpgrade(Upgrades.criticalClick);
     }
-
-    public void Upgrade7()
+    public void buyGoldButton()
     {
-        if (clickerScript.pontos >= 600 && upgrade7Bought == false)
-        {
-            upgrade7Bought = true;
-            clickerScript.pontos = clickerScript.pontos - 600;
-            clickerScript.upgrade7 = true;
-            clickerScript.textoPontos.text = "Pontos: " + clickerScript.pontos;
-        }
+        BuyUpgrade(Upgrades.goldButton);
+    }
+    public void buySpeedBoost()    
+    {
+        BuyUpgrade(Upgrades.speedBoost);
     }
 
     void Update()
     {
         //Comando para verificar se o player tem os pontos necessarios para comprar upgrade e aparecer na tela o botão, se comprado mesmo com os pontos necessario não vai aparecer mais
-        if (clickerScript.pontos >= 50 && upgrade1Bought == false)
+        if (clickerScript.pontos >= 50 && !upgradesComprados.Contains(Upgrades.clickerUpgrade1))
         {
             botãoUpgrade1.SetActive(true);
         }
@@ -113,7 +93,7 @@ public class UpgradeScript : MonoBehaviour
             botãoUpgrade1.SetActive(false);
         }
 
-        if (clickerScript.pontos >= 100 && upgrade2Bought == false)
+        if (clickerScript.pontos >= 300 && !upgradesComprados.Contains(Upgrades.clickerUpgrade2) && upgradesComprados.Contains(Upgrades.clickerUpgrade1))
         {
             botãoUpgrade2.SetActive(true);
         }
@@ -122,7 +102,7 @@ public class UpgradeScript : MonoBehaviour
             botãoUpgrade2.SetActive(false);
         }
 
-        if (clickerScript.pontos >= 1000 && upgrade3Bought == false && upgrade7Bought == true)
+        if (clickerScript.pontos >= 100 && !upgradesComprados.Contains(Upgrades.autoClicker1))
         {
             botãoUpgrade3.SetActive(true);
         }
@@ -131,7 +111,7 @@ public class UpgradeScript : MonoBehaviour
             botãoUpgrade3.SetActive(false);
         }
 
-        if (clickerScript.pontos >= 300 && upgrade4Bought == false && upgrade1Bought == true)
+        if (clickerScript.pontos >= 500 && !upgradesComprados.Contains(Upgrades.autoClicker2) && upgradesComprados.Contains(Upgrades.autoClicker1))
         {
             botãoUpgrade4.SetActive(true);
         }
@@ -140,7 +120,7 @@ public class UpgradeScript : MonoBehaviour
             botãoUpgrade4.SetActive(false);
         }
 
-        if (clickerScript.pontos >= 500 && upgrade5Bought == false && upgrade2Bought == true)
+        if (clickerScript.pontos >= 600 && !upgradesComprados.Contains(Upgrades.criticalClick))
         {
             botãoUpgrade5.SetActive(true);
         }
@@ -149,7 +129,7 @@ public class UpgradeScript : MonoBehaviour
             botãoUpgrade5.SetActive(false);
         }
 
-        if (clickerScript.pontos >= 1000 && upgrade6Bought == false && upgrade2Bought == true)
+        if (clickerScript.pontos >= 1000 && !upgradesComprados.Contains(Upgrades.goldButton) && upgradesComprados.Contains(Upgrades.criticalClick))
         {
             botãoUpgrade6.SetActive(true);
         }
@@ -157,13 +137,15 @@ public class UpgradeScript : MonoBehaviour
         {
             botãoUpgrade6.SetActive(false);
         }
-        
-        if (clickerScript.pontos >= 600 && upgrade7Bought == false){
+
+        if (clickerScript.pontos >= 1000 && !upgradesComprados.Contains(Upgrades.speedBoost) && upgradesComprados.Contains(Upgrades.autoClicker1))
+        {
             botãoUpgrade7.SetActive(true);
         }
         else
         {
             botãoUpgrade7.SetActive(false);
         }
+
     }
 }

@@ -129,7 +129,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Name
-      value: upgradeButton7
+      value: upgradeButton5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5284829646387472686, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Pivot.x
@@ -217,7 +221,7 @@ PrefabInstance:
       objectReference: {fileID: 1458086241}
     - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Upgrade7
+      value: buyCriticalClicker
       objectReference: {fileID: 0}
     - target: {fileID: 7865376223255912018, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_text
@@ -974,15 +978,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfc49ec28a3bbf04cada779fa0168a98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickerScript
+  upgradeScript: {fileID: 1458086241}
   pontos: 0
   receberPontos: 1
-  upgrade1: 0
-  upgrade2: 0
-  upgrade3: 0
-  upgrade4: 0
-  upgrade5: 0
-  upgrade6: 0
-  upgrade7: 0
   textoPontos: {fileID: 739502989}
   chance: 0
   criticalChance: 0
@@ -1011,7 +1009,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Name
-      value: upgradeButton3
+      value: upgradeButton6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5284829646387472686, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Pivot.x
@@ -1099,7 +1101,7 @@ PrefabInstance:
       objectReference: {fileID: 1458086241}
     - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Upgrade3
+      value: buyGoldButton
       objectReference: {fileID: 0}
     - target: {fileID: 7865376223255912018, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_text
@@ -1129,7 +1131,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Name
-      value: upgradeButton4
+      value: upgradeButton2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5284829646387472686, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Pivot.x
@@ -1217,7 +1223,7 @@ PrefabInstance:
       objectReference: {fileID: 1458086241}
     - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Upgrade4
+      value: buyAutoCLicker2
       objectReference: {fileID: 0}
     - target: {fileID: 7865376223255912018, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_text
@@ -1242,7 +1248,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Name
-      value: upgradeButton2
+      value: upgradeButton3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5284829646387472686, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Pivot.x
@@ -1330,7 +1340,7 @@ PrefabInstance:
       objectReference: {fileID: 1458086241}
     - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Upgrade2
+      value: buyClickerUpgrade1
       objectReference: {fileID: 0}
     - target: {fileID: 7865376223255912018, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_text
@@ -1356,7 +1366,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Name
-      value: upgradeButton5
+      value: upgradeButton4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5284829646387472686, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Pivot.x
@@ -1444,7 +1458,7 @@ PrefabInstance:
       objectReference: {fileID: 1458086241}
     - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Upgrade5
+      value: buyClickerUpgrade2
       objectReference: {fileID: 0}
     - target: {fileID: 7865376223255912018, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_text
@@ -1490,12 +1504,12 @@ RectTransform:
   m_Children:
   - {fileID: 1566582781}
   - {fileID: 659809433}
-  - {fileID: 1543854146}
-  - {fileID: 1813276096}
   - {fileID: 390396620}
+  - {fileID: 1543854146}
   - {fileID: 451761923}
-  - {fileID: 975432418}
   - {fileID: 1729430948}
+  - {fileID: 1813276096}
+  - {fileID: 975432418}
   m_Father: {fileID: 699702730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1515,13 +1529,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2b7caa996d23514c89ebf6cd3045d87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeScript
+  upgradesDisponiveis:
+  - upgrade: 0
+    custo: 50
+  - upgrade: 1
+    custo: 300
+  - upgrade: 2
+    custo: 100
+  - upgrade: 3
+    custo: 500
+  - upgrade: 4
+    custo: 600
+  - upgrade: 5
+    custo: 1000
+  - upgrade: 6
+    custo: 1000
   "bot\xE3oUpgrade1": {fileID: 1929185310}
-  "bot\xE3oUpgrade2": {fileID: 1543854145}
-  "bot\xE3oUpgrade3": {fileID: 1813276095}
-  "bot\xE3oUpgrade4": {fileID: 390396619}
-  "bot\xE3oUpgrade5": {fileID: 451761922}
-  "bot\xE3oUpgrade6": {fileID: 975432417}
-  "bot\xE3oUpgrade7": {fileID: 1729430947}
+  "bot\xE3oUpgrade2": {fileID: 390396619}
+  "bot\xE3oUpgrade3": {fileID: 1543854145}
+  "bot\xE3oUpgrade4": {fileID: 451761922}
+  "bot\xE3oUpgrade5": {fileID: 1729430947}
+  "bot\xE3oUpgrade6": {fileID: 1813276095}
+  "bot\xE3oUpgrade7": {fileID: 975432417}
   clickerScript: {fileID: 1096612418}
 --- !u!1 &1543854145 stripped
 GameObject:
@@ -1840,7 +1869,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Name
-      value: upgradeButton6
+      value: upgradeButton7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5284829646387472686, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Pivot.x
@@ -1928,7 +1961,7 @@ PrefabInstance:
       objectReference: {fileID: 1458086241}
     - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Upgrade6
+      value: buySpeedBoost
       objectReference: {fileID: 0}
     - target: {fileID: 7865376223255912018, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_text
@@ -1958,7 +1991,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4742294782419486402, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5284829646387472686, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_Pivot.x
@@ -2041,9 +2074,33 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1458086241}
+    - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: buyAutoClicker1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151351905729239870, guid: e516fb7d0ca2b51418faa3cd4a034121, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UpgradeScript, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

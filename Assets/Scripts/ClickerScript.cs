@@ -3,21 +3,14 @@ using TMPro;
 using System.Collections;
 using System;
 using Unity.VisualScripting;
+using System.Linq;
 
 public class ClickerScript : MonoBehaviour
 {
 
+    public UpgradeScript upgradeScript;
     public int pontos = 0; //Pontos do jogador
     public int receberPontos = 1;
-
-    //Todas as variaveis de upgrade para verificar se estão ativas ou não
-    public bool upgrade1 = false;
-    public bool upgrade2 = false;
-    public bool upgrade3 = false;
-    public bool upgrade4 = false;
-    public bool upgrade5 = false;
-    public bool upgrade6 = false;
-    public bool upgrade7 = false;
     //---------------------------------------------------------------------
     public TMP_Text textoPontos; // Comando para conseguir alterar o texto da pontuação
     public float chance = 0f; //Variavel para o contador de chance do upgrade 3
@@ -25,21 +18,21 @@ public class ClickerScript : MonoBehaviour
 
     public void calculoDePontos()
     {
-        if (upgrade4)//Se o player tiver o upgrade 4 vai receber 5 pontos
+        if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.clickerUpgrade2))//Se o player tiver o upgrade 4 vai receber 5 pontos
         {
 
             receberPontos = 5;
-            if (criticalChance <= 10f && upgrade7 == true)// E se tiver com o upgrade 7 de acerto critico ele vai receber 2x pontos pelo click
+            if (criticalChance <= 10f && upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.criticalClick))// E se tiver com o upgrade 7 de acerto critico ele vai receber 2x pontos pelo click
             {
                 receberPontos = receberPontos * 2;
                 Debug.Log("Acerto critico!");
             }
 
         }
-        else if (upgrade1)//Se o player tiver o upgrade 1 ele vai receber 2 pontos
+        else if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.clickerUpgrade1))//Se o player tiver o upgrade 1 ele vai receber 2 pontos
         {
             receberPontos = 2;
-            if (criticalChance <= 10f && upgrade7 == true)
+            if (criticalChance <= 10f && upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.criticalClick))
             {
                 receberPontos = receberPontos * 2;
                 Debug.Log("Acerto critico!");
@@ -54,7 +47,7 @@ public class ClickerScript : MonoBehaviour
     public void AdicionarPontos()
     {
         criticalChance = UnityEngine.Random.Range(1f, 100f);
-        if (upgrade3) //Upgrade 3 - 0,0001% de chance de ganhar 1000000 de pontos
+        if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.goldButton)) //Upgrade 3 - 0,0001% de chance de ganhar 1000000 de pontos
         {
             chance = UnityEngine.Random.Range(1f, 1000000f);
             Debug.Log("Numero sorteado " + chance);
@@ -72,17 +65,16 @@ public class ClickerScript : MonoBehaviour
 
     public void ativarAutoClick()
     {
-        if (!upgrade2)
+        if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.autoClicker1))
         {
-            upgrade2 = true;
             StartCoroutine(gerarPontos());
         }
     }
     IEnumerator gerarPontos() //Upgrade 2 - Player ganha 2 pontos por segundo
     {
-        while (upgrade2)
+        while (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.autoClicker1))
         {
-            if (upgrade5) //Upgrade 5 - Player começa a ganhar 5 pontos por segundo
+            if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.autoClicker2)) //Upgrade 5 - Player começa a ganhar 5 pontos por segundo
             {
                 pontos = pontos + 5;
                 textoPontos.text = "Pontos: " + pontos;
@@ -93,7 +85,7 @@ public class ClickerScript : MonoBehaviour
                 textoPontos.text = "Pontos: " + pontos;
             }
             
-            if (upgrade6) //Upgrade 6 - Player começa a ganhar seus pontos em 0.5 segundos
+            if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.speedBoost)) //Upgrade 6 - Player começa a ganhar seus pontos em 0.5 segundos
                 {
                     yield return new WaitForSeconds(0.5f);
                 } else
