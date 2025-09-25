@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum Upgrades
+public enum Upgrades //Lista de enum para todos os upgrades
     {
         clickerUpgrade1,
         clickerUpgrade2,
@@ -13,19 +13,19 @@ public enum Upgrades
     }
 
 [System.Serializable]
-public class Upgrade
+public class Upgrade //Classe para poder colocar os valores de cada botão pelo unity inspector
 {
     public Upgrades upgrade;
     public int custo;
-    }
+}
     
 
 public class UpgradeScript : MonoBehaviour
 {
 
-    private HashSet<Upgrades> upgradesComprados = new HashSet<Upgrades>();
-    public IReadOnlyCollection<Upgrades> upgradesCompradosReadOnly => upgradesComprados;
-    public List<Upgrade> upgradesDisponiveis;
+    private HashSet<Upgrades> upgradesComprados = new HashSet<Upgrades>(); //Criando a lista para os upgrades comprados
+    public IReadOnlyCollection<Upgrades> upgradesCompradosReadOnly => upgradesComprados;//Criando uma lista de apenas leitura para o script de clicker poder verificar quais upgrades foram comprados
+    public List<Upgrade> upgradesDisponiveis;// Lista dos valores de cada upgrade
 
     //Codigo para registrar os botões no script
     public GameObject botãoUpgrade1;
@@ -40,7 +40,7 @@ public class UpgradeScript : MonoBehaviour
 
 
     //Função de compra da cada upgrade
-    public void BuyUpgrade(Upgrades upgrade)
+    public void BuyUpgrade(Upgrades upgrade)// função que verificar se o player tem os pontos necessario para o upgrade desejado, e se tiver é adicionado a lista dos upgrades comprados
     {
         Upgrade teste = upgradesDisponiveis.Find(u => u.upgrade == upgrade);
         if (clickerScript.pontos >= teste.custo && !upgradesComprados.Contains(upgrade))
@@ -51,6 +51,7 @@ public class UpgradeScript : MonoBehaviour
         }
     }
 
+    //Aqui é o codigo para cada botão ter o seu respectivo upgrade
     public void buyClickerUpgrade1()
     {
         BuyUpgrade(Upgrades.clickerUpgrade1);

@@ -9,13 +9,18 @@ public class ClickerScript : MonoBehaviour
 {
 
     public UpgradeScript upgradeScript;
+    public prefabGenerator prefabGenerator;
     public int pontos = 0; //Pontos do jogador
     public int receberPontos = 1;
     //---------------------------------------------------------------------
     public TMP_Text textoPontos; // Comando para conseguir alterar o texto da pontuação
+    public TMP_Text textoPontosGanhos;// Comando para criar o texto e mostrar quanto o player está ganhando por click
     public float chance = 0f; //Variavel para o contador de chance do upgrade 3
-    public float criticalChance = 0f;
+    public float criticalChance = 0f;//Valor para verificar a chance do acerto critico
 
+
+
+    //Comando que calcula quantos pontos o player vai ganhar
     public void calculoDePontos()
     {
         if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.clickerUpgrade2))//Se o player tiver o upgrade 4 vai receber 5 pontos
@@ -43,7 +48,9 @@ public class ClickerScript : MonoBehaviour
             receberPontos = 1;
         }
     }
+    //------------------------------------------------------
 
+    //E o comando que o player executa quando aperta o botão e que é responsavel para a execução do resto do codigo
     public void AdicionarPontos()
     {
         criticalChance = UnityEngine.Random.Range(1f, 100f);
@@ -59,6 +66,7 @@ public class ClickerScript : MonoBehaviour
         }
 
         calculoDePontos();//Usando para calcular quantos pontos o player vai receber com o click
+        prefabGenerator.gerarTexto(receberPontos);//Vai executar o codigo do script de gerador de texto
         pontos = pontos + receberPontos;
         textoPontos.text = "Pontos: " + pontos;
     }
@@ -70,6 +78,8 @@ public class ClickerScript : MonoBehaviour
             StartCoroutine(gerarPontos());
         }
     }
+
+
     IEnumerator gerarPontos() //Upgrade 2 - Player ganha 2 pontos por segundo
     {
         while (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.autoClicker1))
@@ -84,16 +94,22 @@ public class ClickerScript : MonoBehaviour
                 pontos = pontos + 2;
                 textoPontos.text = "Pontos: " + pontos;
             }
-            
-            if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.speedBoost)) //Upgrade 6 - Player começa a ganhar seus pontos em 0.5 segundos
-                {
-                    yield return new WaitForSeconds(0.5f);
-                } else
-                { 
-                    yield return new WaitForSeconds(1f);
-                }
-            
-        }
-     }
 
+            if (upgradeScript.upgradesCompradosReadOnly.Contains(Upgrades.speedBoost)) //Upgrade 6 - Player começa a ganhar seus pontos em 0.5 segundos
+            {
+                yield return new WaitForSeconds(0.5f);
+            }
+            else
+            {
+                yield return new WaitForSeconds(1f);
+            }
+
+        }
+    }
+
+
+    void Update()
+    {
+
+    }
 }
